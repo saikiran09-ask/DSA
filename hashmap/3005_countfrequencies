@@ -1,0 +1,27 @@
+1.find the frequency of all nums
+2.find max freq
+3.check if freq==maxfreq
+class Solution {
+    public int maxFrequencyElements(int[] nums) {
+        HashMap<Integer,Integer> map = new HashMap<>();
+        for(int num:nums){
+            if(map.containsKey(num)){
+                map.put(num,map.get(num)+1);
+            }
+            else{
+                map.put(num,1);
+            }
+      
+        }
+        int maxfreq=0;
+        for(int freq:map.values()){
+            maxfreq=Math.max(maxfreq,freq);
+        }
+        int count=0;
+        for(int freq:map.values()){
+           if(freq==maxfreq)
+            count+=freq;
+        }
+        return count;
+    }
+}
